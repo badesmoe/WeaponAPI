@@ -1,6 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using WeaponAPI.Repositories;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Cors;
+using Microsoft.AspNetCore.Mvc;
 using WeaponAPI.Models;
+using WeaponAPI.Repositories;
 
 namespace WeaponAPI.Controllers
 {
@@ -15,11 +17,11 @@ namespace WeaponAPI.Controllers
         }
 
         [HttpGet]
-        public IEnumerable<Weapon> GetAll()
+        public ActionResult<IEnumerable<Weapon>> GetAll()
         {
-            return _weaponsRepository.GetAll();
+            return Ok(_weaponsRepository.GetAll());
         }
-
+            
         [HttpGet("{id}")]
         public ActionResult GetById(int id)
         {
@@ -31,6 +33,8 @@ namespace WeaponAPI.Controllers
             return Ok(weapon);
         }
 
+        [EnableCors("AdminFrontend")]
+        [Authorize(Roles = nameof(Role.Admin))] //HUSK: nameof laver en string af navnet på enumet.
         [HttpPost]
         public ActionResult Add(Weapon weapon)
         {
@@ -38,15 +42,17 @@ namespace WeaponAPI.Controllers
             return Ok(weapon);
         }
 
+        [EnableCors("AdminFrontend")]
+        [Authorize(Roles = nameof(Role.Admin))] //HUSK: nameof laver en string af navnet på enumet.
         [HttpPut("{id}")]
-        public ActionResult Update(int id)
+        public ActionResult Update(int id, [FromBody] Weapon weapon)
         {
-            var weapon = _weaponsRepository.Update(id);
-            if (weapon == null)
+            var updatedWeapon = _weaponsRepository.Update(id, weapon.Name, weapon.Damage, weapon.Range);
+            if (updatedWeapon == null)
             {
                 return NotFound();
             }
-            return Ok(weapon);
+            return Ok(updatedWeapon);
         }
     }
 }

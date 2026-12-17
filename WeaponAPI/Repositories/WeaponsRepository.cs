@@ -13,28 +13,28 @@ namespace WeaponAPI.Repositories
         }
         public IEnumerable<Weapon> GetAll()
         {
-            var kopi = _weapons;
-            return kopi;
+            return new List<Weapon>(_weapons);
         }
         public Weapon? GetById(int id)
         {
             return _weapons.FirstOrDefault(w => w.Id == id);
         }
-        public void Add(Weapon weapon)
+        public Weapon Add(Weapon weapon)
         {
             weapon.Id = _nextId++;
             _weapons.Add(weapon);
+            return weapon;
         }
-        public Weapon? Update(int id)
+        public Weapon? Update(int id, string? name, int? damage, int? range)
         {
             var weapon = GetById(id);
             if (weapon == null)
             {
                 return null;
             }
-            weapon.Name = weapon.Name;
-            weapon.Damage = weapon.Damage;
-            weapon.Range = weapon.Range;
+            weapon.Name = name ?? weapon.Name;
+            weapon.Damage = damage ?? weapon.Damage;
+            weapon.Range = range ?? weapon.Range;
             return weapon;
         }
         public Weapon? DeleteWeapon(int id)
