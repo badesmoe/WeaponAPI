@@ -56,7 +56,11 @@ namespace WeaponAPI.Controllers
                 expires: DateTime.UtcNow.AddHours(1),
                 signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256));
 
-            return Ok(new { token = new JwtSecurityTokenHandler().WriteToken(token) });
+            return Ok(new
+            {
+                token = new JwtSecurityTokenHandler().WriteToken(token),
+                role = user.Role.ToString()
+            });
         }
 
         public record LoginDto(string Username, string Password);
