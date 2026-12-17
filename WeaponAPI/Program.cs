@@ -42,6 +42,13 @@ builder.Services.AddSingleton<WeaponsRepository>(_ =>
     repo.Add(new Weapon("Warhammer", 85, 3));
     return repo;
 });
+builder.Services.AddSingleton<UserRepository>(_ =>
+{
+    var repo = new UserRepository();
+    repo.Add(new User { Username = "admin", Password = "admin", Role = Role.Admin });
+    repo.Add(new User { Username = "user", Password = "user", Role = Role.User });
+    return repo;
+});
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
