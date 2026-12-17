@@ -20,13 +20,13 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
     {
-        policy.WithOrigins("https://weaponapi-bwbtfzfaebe9epg7.swedencentral-01.azurewebsites.net", "http://localhost:5181");
+        policy.WithOrigins("https://weaponapi-bwbtfzfaebe9epg7.swedencentral-01.azurewebsites.net", "http://127.0.0.1:5500");
         policy.AllowAnyMethod();
         policy.AllowAnyHeader();
     });
 
     options.AddPolicy("AdminFrontend", policy =>
-        policy.WithOrigins("https://weaponapi-bwbtfzfaebe9epg7.swedencentral-01.azurewebsites.net")
+        policy.WithOrigins("https://weaponapi-bwbtfzfaebe9epg7.swedencentral-01.azurewebsites.net", "http://127.0.0.1:5500")
               .WithMethods("POST", "PUT", "DELETE")
               .AllowAnyHeader());
 });
